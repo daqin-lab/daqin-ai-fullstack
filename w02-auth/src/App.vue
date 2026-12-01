@@ -33,6 +33,12 @@ async function toggleTodo(t: Todo) {
 async function signOut() {
   await supabase.auth.signOut()
   user.value = null
+  todos.value = []
+}
+
+function onLogin(u: any) {
+  user.value = u
+  getTodos()
 }
 
 onMounted(async () => {
@@ -50,7 +56,7 @@ onMounted(async () => {
     </header>
 
     <!-- 未登录：显示登录组件 -->
-    <Auth v-if="!user" @login="user = $event" />
+    <Auth v-if="!user" @login="onLogin" />
 
     <!-- 已登录：欢迎条 + 退出 + 待办列表 -->
     <main v-else class="main">
@@ -96,7 +102,7 @@ onMounted(async () => {
 .check.checked { background: #16a34a; border-color: #16a34a; }
 .todo-body { flex: 1; min-width: 0; }
 .todo-title { font-size: 14px; color: #111827; line-height: 1.4; }
-.todo-card.done .todo-title { color: #94a3b8; }
+.todo-card.done .todo-title { color: #94a3b8; text-decoration: line-through; }
 .todo-tag { font-size: 11px; color: #0f766e; margin-top: 6px; }
 .add-bar { display: flex; align-items: center; gap: 8px; background: #fff; border: 2px solid #cbd5e1; border-radius: 10px; padding: 8px 10px; margin-top: 20px; }
 .add-bar input { flex: 1; min-width: 0; border: none; outline: none; font-size: 13px; color: #111827; background: transparent; }
